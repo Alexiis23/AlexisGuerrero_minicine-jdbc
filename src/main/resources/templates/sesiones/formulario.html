@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sesión')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container" style="max-width: 640px;">
+
+  <h2 class="titulo-seccion mb-4"
+      th:text="${sesionDto.edicion} ? 'Editar sesión' : 'Nueva sesión'">
+    Sesión
+  </h2>
+
+  <form th:action="@{/sesiones/guardar}" th:object="${sesionDto}" method="post"
+        class="card card-body shadow-sm" novalidate>
+
+    <!-- false = alta, true = edición -->
+    <input type="hidden" th:field="*{edicion}">
+
+    <div class="mb-3">
+      <label for="codigo" class="form-label">Código</label>
+      <!-- readonly y no disabled: un campo disabled no se envía -->
+      <input type="text" th:field="*{codigo}" th:readonly="*{edicion}" class="form-control"
+             placeholder="SES-0000"
+             th:classappend="${#fields.hasErrors('codigo')} ? 'is-invalid'">
+      <div class="invalid-feedback" th:errors="*{codigo}">Error</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="pelicula" class="form-label">Película</label>
+      <input type="text" th:field="*{pelicula}" class="form-control"
+             th:classappend="${#fields.hasErrors('pelicula')} ? 'is-invalid'">
+      <div class="invalid-feedback" th:errors="*{pelicula}">Error</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="salaId" class="form-label">Sala</label>
+      <!-- Se envía el id de la sala; se muestra su nombre y su aforo -->
+      <select th:field="*{salaId}" class="form-select"
+              th:classappend="${#fields.hasErrors('salaId')} ? 'is-invalid'">
+        <option value="">-- Selecciona una sala --</option>
+        <option th:each="sa : ${salas}"
+                th:value="${sa.id}"
+                th:text="|${sa.nombre} (${sa.aforo} butacas)|">Sala</option>
+      </select>
+      <div class="invalid-feedback" th:errors="*{salaId}">Error</div>
+    </div>
+
+    <div class="mb-4">
+      <label for="fecha" class="form-label">Fecha</label>
+      <input type="date" th:field="*{fecha}" class="form-control"
+             th:classappend="${#fields.hasErrors('fecha')} ? 'is-invalid'">
+      <div class="invalid-feedback" th:errors="*{fecha}">Error</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="vendidas" class="form-label">Entradas vendidas</label>
+      <input type="number" th:field="*{vendidas}" class="form-control"
+             th:classappend="${#fields.hasErrors('vendidas')} ? 'is-invalid'">
+      <div class="invalid-feedback" th:errors="*{vendidas}">Error</div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+      <a th:href="@{/sesiones}" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+
+
+  </form>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

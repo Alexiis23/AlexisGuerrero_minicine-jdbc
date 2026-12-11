@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Panel de filtro del listado de sesiones.
+  El formulario trabaja con el objeto "filtro" del modelo.
+  Por GET: los filtros quedan en la URL y se conservan tras filtrar.
+-->
+<section th:fragment="panelFiltro" class="panel-filtro card card-body shadow-sm mb-3">
+  <form th:action="@{/sesiones}" th:object="${filtro}" method="get" novalidate>
+    <div class="row g-2 align-items-start">
+      <div class="col-md-2">
+        <label for="mostrar" class="form-label">Mostrar</label>
+        <input type="number" th:field="*{mostrar}" class="form-control"
+               min="1" max="1000"
+               th:classappend="${#fields.hasErrors('mostrar')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{mostrar}">Error</div>
+      </div>
+      <div class="col-md-3">
+        <label for="ordenarPor" class="form-label">Ordenar por</label>
+        <select th:field="*{ordenarPor}" class="form-select">
+          <option value="fecha">Fecha</option>
+          <option value="pelicula">Película</option>
+        </select>
+      </div>
+      <div class="col-md-2 d-flex align-items-center" style="padding-top: 2rem;">
+        <div class="form-check">
+          <input type="checkbox" th:field="*{descendente}" class="form-check-input">
+          <label class="form-check-label" th:for="${#ids.prev('descendente')}">
+            Descendente
+          </label>
+        </div>
+      </div>
+      <div class="col-md-2 d-flex align-items-center" style="padding-top: 2rem;">
+        <div class="form-check">
+          <input type="checkbox" th:field="*{soloFinDeSemana}" class="form-check-input">
+          <label class="form-check-label" th:for="${#ids.prev('soloFinDeSemana')}">
+            Solo fin de semana
+          </label>
+        </div>
+      </div>
+      <div class="col-md-3 d-flex gap-2 justify-content-end text-nowrap" style="padding-top: 2rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-funnel"></i> Filtrar
+        </button>
+        <a th:href="@{/sesiones}" class="btn btn-outline-secondary">Limpiar</a>
+      </div>
+    </div>
+  </form>
+</section>
+
+</body>
+</html>

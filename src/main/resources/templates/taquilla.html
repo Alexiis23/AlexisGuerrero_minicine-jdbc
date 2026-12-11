@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Taquilla')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="titulo-seccion mb-3">🎟️ Taquilla por película</h2>
+
+    <!-- Una ficha por película -->
+    <div class="row g-3">
+        <div class="col-md-4"                        >
+            <section class="card h-100 shadow-sm"
+                     th:classappend="                               'border-success bg-success-subtle'" >
+                <div class="card-body">
+                    <h5 class="card-title"                         >Película</h5>
+                    <p class="card-text mb-1">Sesiones: <strong                             >0</strong></p>
+                    <p class="card-text mb-1">Entradas vendidas: <strong                 >0</strong></p>
+                    <p class="card-text fs-4 fw-bold mb-0"                            >0.0 %</p>
+                    <p class="card-text text-muted small">de ocupación</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
